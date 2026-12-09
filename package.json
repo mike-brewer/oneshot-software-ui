@@ -1,5 +1,6 @@
 {
   "name": "@oneshot-software/ui",
+  "version": "0.1.2",
   "description": "A reusable React and TypeScript component library developed by OneShot Software",
   "author": "Mike Brewer",
   "homepage": "https://github.com/mike-brewer/oneshot-software-ui",
@@ -27,7 +28,6 @@
   },
   "packageManager": "pnpm@12.25.1",
   "license": "MIT",
-  "version": "0.1.2",
   "private": false,
   "type": "module",
   "main": "./dist/index.js",
