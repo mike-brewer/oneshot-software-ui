@@ -1,0 +1,40 @@
+// Applies the shared disabled appearance.
+
+@mixin appearance(
+  $opacity: var(--os-disabled-opacity)
+) {
+  opacity: $opacity;
+  cursor: not-allowed;
+}
+
+// Standard disabled selector handling.
+//
+// Supports native disabled elements,
+// aria-disabled elements, and optional
+// component-specific modifier classes.
+
+@mixin state($modifier: null) {
+  &:disabled,
+  &[aria-disabled='true'] {
+    @include appearance;
+  }
+
+  @if $modifier != null {
+    &#{$modifier} {
+      @include appearance;
+    }
+  }
+}
+
+// Optional text-only disabled appearance.
+
+@mixin text {
+  color: var(--os-text-disabled);
+}
+
+// Applies read-only cursor styling without
+// reducing the element's visual contrast.
+
+@mixin readonly {
+  cursor: default;
+}

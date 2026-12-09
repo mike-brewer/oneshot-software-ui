@@ -1,0 +1,21 @@
+@mixin tokens {
+  // Normal application content
+
+  --os-z-base: 0;
+  --os-z-raised: 10;
+  --os-z-sticky: 100;
+
+  // Floating overlays
+
+  --os-z-overlay: 900;
+
+  --os-z-menu: 1000;
+
+  --os-z-select: var(--os-z-menu);
+
+  --os-z-popover: var(--os-z-menu);
+
+  --os-z-tooltip: 1100;
+
+  --os-z-toast: 1200;
+}

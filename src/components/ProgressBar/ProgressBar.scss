@@ -1,0 +1,266 @@
+.os-progress-bar {
+  --os-progress-height: 8px;
+  --os-progress-radius: var(--os-radius-full);
+
+  --os-progress-track: var(--os-surface-active);
+
+  --os-progress-indicator: var(--os-primary);
+
+  --os-progress-gap: var(--os-spacing-2);
+
+  display: inline-flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  gap: var(--os-progress-gap);
+
+  width: 180px;
+
+  min-width: 0;
+  max-width: 100%;
+
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+
+  line-height: 1.4;
+
+  // Sizes
+
+  &--sm {
+    --os-progress-height: 4px;
+    --os-progress-gap: var(--os-spacing-1);
+
+    font-size: var(--os-font-size-sm);
+  }
+
+  &--md {
+    --os-progress-height: 8px;
+
+    font-size: var(--os-font-size-md);
+  }
+
+  &--lg {
+    --os-progress-height: 12px;
+
+    font-size: var(--os-font-size-lg);
+  }
+
+  // Variants
+
+  &--primary {
+    --os-progress-indicator: var(--os-primary);
+  }
+
+  &--success {
+    --os-progress-indicator: var(--os-success);
+  }
+
+  &--warning {
+    --os-progress-indicator: var(--os-warning);
+  }
+
+  &--danger {
+    --os-progress-indicator: var(--os-danger);
+  }
+
+  &--info {
+    --os-progress-indicator: var(--os-info);
+  }
+
+  &--neutral {
+    --os-progress-indicator:
+      var(--os-text-secondary);
+  }
+
+  // Header
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: var(--os-spacing-2);
+
+    min-width: 0;
+  }
+
+  &__label {
+    min-width: 0;
+
+    color: var(--os-text);
+
+    font-weight: var(--os-font-weight-medium);
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__value {
+    flex-shrink: 0;
+
+    margin-left: auto;
+
+    color: var(--os-text-secondary);
+
+    font-size: var(--os-font-size-sm);
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+  }
+
+  // Track
+
+  &__track {
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: var(--os-progress-height);
+
+    background: var(--os-progress-track);
+
+    border-radius: var(--os-progress-radius);
+
+    overflow: hidden;
+  }
+
+  // Indicator
+
+  &__indicator {
+    position: relative;
+
+    height: 100%;
+    max-width: 100%;
+
+    background-color:
+      var(--os-progress-indicator);
+
+    border-radius: inherit;
+
+    transition:
+      width var(--os-transition-normal) ease;
+  }
+
+  // Description
+
+  &__description {
+    color: var(--os-text-secondary);
+
+    font-size: var(--os-font-size-sm);
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+  }
+
+  // Full width
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+  // Indeterminate progress
+
+  &--indeterminate {
+    .os-progress-bar__indicator {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 35%;
+
+      transition: none;
+
+      animation:
+        os-progress-indeterminate
+        1.4s
+        ease-in-out
+        infinite;
+    }
+  }
+
+  // Striped progress
+
+  &--striped {
+    .os-progress-bar__indicator {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+
+      background-size: 28.2843px 100%;
+    }
+  }
+
+  // Animated stripes
+
+  &--striped.os-progress-bar--animated:not(
+    .os-progress-bar--indeterminate
+  ) {
+    .os-progress-bar__indicator {
+      animation:
+        os-progress-stripes
+        800ms
+        linear
+        infinite;
+    }
+  }
+
+  // Reduced motion
+
+  @media (prefers-reduced-motion: reduce) {
+    &__indicator {
+      transition: none;
+    }
+
+    &--indeterminate,
+    &--striped.os-progress-bar--animated {
+      .os-progress-bar__indicator {
+        animation: none;
+      }
+    }
+
+    &--indeterminate {
+      .os-progress-bar__indicator {
+        left: 32.5%;
+      }
+    }
+  }
+}
+
+// Indeterminate movement
+
+@keyframes os-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(285.715%);
+  }
+}
+
+// Animated stripes
+
+@keyframes os-progress-stripes {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 28.2843px 0;
+  }
+}

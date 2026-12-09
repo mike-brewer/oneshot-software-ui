@@ -1,0 +1,31 @@
+@mixin tokens {
+  --os-spacing-0: 0px;
+  --os-spacing-0-5: 2px;
+
+  --os-spacing-1: 4px;
+  --os-spacing-2: 8px;
+  --os-spacing-3: 12px;
+  --os-spacing-4: 16px;
+  --os-spacing-5: 20px;
+  --os-spacing-6: 24px;
+  --os-spacing-7: 28px;
+  --os-spacing-8: 32px;
+
+  --os-spacing-10: 40px;
+  --os-spacing-12: 48px;
+  --os-spacing-16: 64px;
+
+  // Semantic gaps
+
+  --os-gap-xs: var(--os-spacing-1);
+  --os-gap-sm: var(--os-spacing-2);
+  --os-gap-md: var(--os-spacing-3);
+  --os-gap-lg: var(--os-spacing-4);
+  --os-gap-xl: var(--os-spacing-6);
+
+  // Container padding
+
+  --os-padding-sm: var(--os-spacing-2);
+  --os-padding-md: var(--os-spacing-4);
+  --os-padding-lg: var(--os-spacing-6);
+}

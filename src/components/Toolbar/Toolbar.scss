@@ -1,0 +1,162 @@
+.os-toolbar {
+  --os-toolbar-gap: var(--os-spacing-2);
+  --os-toolbar-padding: var(--os-spacing-2);
+
+  display: inline-flex;
+  box-sizing: border-box;
+
+  gap: var(--os-toolbar-gap);
+  padding: var(--os-toolbar-padding);
+
+  min-width: 0;
+  min-height: 0;
+
+  border: 1px solid transparent;
+  border-radius: var(--os-radius-md);
+
+  color: var(--os-text);
+
+  // Orientation
+
+  &--horizontal {
+    flex-direction: row;
+  }
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  // Sizes
+
+  &--sm {
+    --os-toolbar-gap: var(--os-spacing-1);
+    --os-toolbar-padding: var(--os-spacing-1);
+  }
+
+  &--md {
+    --os-toolbar-gap: var(--os-spacing-2);
+    --os-toolbar-padding: var(--os-spacing-2);
+  }
+
+  &--lg {
+    --os-toolbar-gap: var(--os-spacing-3);
+    --os-toolbar-padding: var(--os-spacing-3);
+  }
+
+  // Variants
+
+  &--default {
+    background: var(--os-surface);
+    border-color: var(--os-border);
+  }
+
+  &--filled {
+    background: var(--os-surface);
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: var(--os-border);
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  // Alignment
+
+  &--align-start {
+    align-items: flex-start;
+  }
+
+  &--align-center {
+    align-items: center;
+  }
+
+  &--align-end {
+    align-items: flex-end;
+  }
+
+  &--align-stretch {
+    align-items: stretch;
+  }
+
+  // Justification
+
+  &--justify-start {
+    justify-content: flex-start;
+  }
+
+  &--justify-center {
+    justify-content: center;
+  }
+
+  &--justify-end {
+    justify-content: flex-end;
+  }
+
+  &--justify-between {
+    justify-content: space-between;
+  }
+
+  // Modifiers
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+}
+
+// Toolbar groups
+
+.os-toolbar-group {
+  --os-toolbar-group-gap: var(--os-spacing-1);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--os-toolbar-group-gap);
+
+  min-width: 0;
+  min-height: 0;
+
+  &--horizontal {
+    flex-direction: row;
+  }
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &--sm {
+    --os-toolbar-group-gap: var(--os-spacing-0-5);
+  }
+
+  &--md {
+    --os-toolbar-group-gap: var(--os-spacing-1);
+  }
+
+  &--lg {
+    --os-toolbar-group-gap: var(--os-spacing-2);
+  }
+}
+
+// Automatic separators
+
+.os-toolbar-separator {
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+// Flexible spacer
+
+.os-toolbar-spacer {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}

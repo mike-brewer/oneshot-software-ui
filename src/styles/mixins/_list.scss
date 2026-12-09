@@ -1,0 +1,304 @@
+@use './focus';
+@use './motion';
+@use './disabled';
+
+// Shared interactive list variables.
+
+@mixin variables {
+  --os-list-gap: 2px;
+
+  --os-list-padding:
+    var(--os-spacing-1);
+
+  --os-list-item-height:
+    var(--os-list-item-height-md);
+
+  --os-list-item-padding:
+    var(--os-spacing-2);
+
+  --os-list-item-gap:
+    var(--os-spacing-2);
+
+  --os-list-item-font-size:
+    var(--os-font-size-md);
+
+  --os-list-item-radius:
+    var(--os-radius-sm);
+
+  --os-list-item-background:
+    transparent;
+
+  --os-list-item-hover-background:
+    var(--os-interactive-hover);
+
+  --os-list-item-active-background:
+    var(--os-interactive-active);
+
+  --os-list-item-selected-background:
+    var(--os-interactive-selected);
+
+  --os-list-item-selected-color:
+    var(--os-primary);
+}
+
+// List layout.
+//
+// Does not impose menu or listbox semantics.
+
+@mixin base {
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  gap: var(--os-list-gap);
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--os-list-padding);
+}
+
+// Shared interactive list item appearance.
+
+@mixin item {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-start;
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  gap: var(--os-list-item-gap);
+
+  width: 100%;
+  min-width: 0;
+
+  min-height:
+    var(--os-list-item-height);
+
+  padding:
+    var(--os-spacing-1)
+    var(--os-list-item-padding);
+
+  margin: 0;
+
+  border: 0;
+
+  border-radius:
+    var(--os-list-item-radius);
+
+  background:
+    var(--os-list-item-background);
+
+  color:
+    var(--os-text);
+
+  font-family:
+    var(--os-font-family);
+
+  font-size:
+    var(--os-list-item-font-size);
+
+  font-weight:
+    var(--os-font-weight-normal);
+
+  line-height:
+    var(--os-line-height-normal);
+
+  text-align: start;
+
+  cursor: pointer;
+
+  @include motion.interactive;
+  @include motion.reduce-transitions;
+
+  @include focus.inset;
+}
+
+// Hover interaction.
+//
+// Kept separate so components can decide
+// which disabled-state selectors they use.
+
+@mixin item-hover {
+  &:hover:not(:disabled):not(
+    [aria-disabled='true']
+  ) {
+    background:
+      var(--os-list-item-hover-background);
+  }
+}
+
+// Active item appearance.
+//
+// Active means currently navigated to or focused.
+// It does not necessarily mean selected.
+
+@mixin item-active {
+  background:
+    var(--os-list-item-active-background);
+}
+
+// Selected item appearance.
+
+@mixin item-selected {
+  background:
+    var(--os-list-item-selected-background);
+
+  color:
+    var(--os-list-item-selected-color);
+}
+
+// Destructive action appearance.
+
+@mixin item-danger {
+  color: var(--os-danger-hover);
+}
+
+// Disabled list item appearance.
+
+@mixin item-disabled {
+  @include disabled.appearance;
+}
+
+// Flexible item label.
+
+@mixin item-label {
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  line-height:
+    var(--os-line-height-normal);
+}
+
+// Optional secondary item description.
+
+@mixin item-description {
+  min-width: 0;
+
+  color:
+    var(--os-text-secondary);
+
+  font-size:
+    var(--os-font-size-sm);
+
+  line-height:
+    var(--os-description-line-height);
+
+  overflow-wrap: anywhere;
+}
+
+// Keyboard shortcut or trailing metadata.
+
+@mixin item-shortcut {
+  flex-shrink: 0;
+
+  margin-inline-start: auto;
+
+  color:
+    var(--os-text-secondary);
+
+  font-size:
+    var(--os-font-size-xs);
+
+  white-space: nowrap;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+// Noninteractive group label.
+
+@mixin label {
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  padding:
+    var(--os-spacing-1)
+    var(--os-list-item-padding);
+
+  color:
+    var(--os-text-secondary);
+
+  font-size:
+    var(--os-font-size-xs);
+
+  font-weight:
+    var(--os-font-weight-medium);
+
+  line-height:
+    var(--os-line-height-normal);
+
+  overflow-wrap: anywhere;
+}
+
+// Separator between groups.
+
+@mixin separator {
+  flex-shrink: 0;
+
+  height: 0;
+
+  margin-block:
+    var(--os-spacing-1);
+
+  border: 0;
+
+  border-top:
+    var(--os-border-width)
+    solid
+    var(--os-overlay-border);
+}
+
+// Standard list size modifiers.
+
+@mixin size($size: md) {
+  @if $size == sm {
+    --os-list-item-height:
+      var(--os-list-item-height-sm);
+
+    --os-list-item-font-size:
+      var(--os-font-size-sm);
+  } @else if $size == md {
+    --os-list-item-height:
+      var(--os-list-item-height-md);
+
+    --os-list-item-font-size:
+      var(--os-font-size-md);
+  } @else if $size == lg {
+    --os-list-item-height:
+      var(--os-list-item-height-lg);
+
+    --os-list-item-font-size:
+      var(--os-font-size-lg);
+  } @else {
+    @error 'Unsupported OneShot list size: #{$size}';
+  }
+}
+
+// Generates standard list size modifiers.
+
+@mixin sizes {
+  &--sm {
+    @include size(sm);
+  }
+
+  &--md {
+    @include size(md);
+  }
+
+  &--lg {
+    @include size(lg);
+  }
+}

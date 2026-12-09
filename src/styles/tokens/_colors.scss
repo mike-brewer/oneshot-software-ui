@@ -1,0 +1,81 @@
+@mixin tokens {
+  // Application surfaces
+
+  --os-background: #141414;
+
+  --os-surface: #1e1e1e;
+  --os-surface-hover: #2a2a2a;
+  --os-surface-active: #333333;
+
+  // Borders
+
+  --os-border: #363636;
+  --os-border-hover: #555555;
+
+  // Text
+
+  --os-text: #f5f5f5;
+  --os-text-secondary: #a3a3a3;
+  --os-text-disabled: #666666;
+
+  // Primary accent
+
+  --os-primary: #a3e635;
+  --os-primary-hover: #bef264;
+  --os-primary-active: #84cc16;
+  --os-primary-text: #141414;
+
+  // Danger
+
+  --os-danger: #dc2626;
+  --os-danger-hover: #ef4444;
+  --os-danger-active: #b91c1c;
+  --os-danger-text: #ffffff;
+
+  // Success
+
+  --os-success: #84cc16;
+  --os-success-hover: #a3e635;
+  --os-success-active: #65a30d;
+  --os-success-text: #141414;
+
+  // Warning
+
+  --os-warning: #f59e0b;
+  --os-warning-hover: #fbbf24;
+  --os-warning-active: #d97706;
+  --os-warning-text: #141414;
+
+  // Information
+
+  --os-info: #38bdf8;
+  --os-info-hover: #7dd3fc;
+  --os-info-active: #0ea5e9;
+  --os-info-text: #141414;
+
+  // Floating overlays
+
+  --os-overlay-background: #242424;
+  --os-overlay-border: #454545;
+  --os-overlay-backdrop: rgba(0, 0, 0, 0.65);
+
+  // Focus
+
+  --os-focus-color: var(--os-primary);
+  --os-focus-invalid-color: var(--os-danger-hover);
+
+  // Selection
+
+  --os-selection-background: var(--os-primary);
+  --os-selection-text: var(--os-primary-text);
+
+  // Interactive states
+
+  --os-interactive-hover: var(--os-surface-hover);
+  --os-interactive-active: var(--os-surface-active);
+  --os-interactive-selected: var(--os-surface-active);
+
+  // Disabled appearance
+
+  --os-disabled-opacity: 0.4;
+}

@@ -1,0 +1,18 @@
+@mixin tokens {
+  --os-radius-none: 0px;
+
+  --os-radius-sm: 4px;
+  --os-radius-md: 6px;
+  --os-radius-lg: 8px;
+
+  --os-radius-xl: 12px;
+  --os-radius-2xl: 16px;
+
+  --os-radius-full: 9999px;
+
+  // Semantic radius defaults
+
+  --os-control-radius: var(--os-radius-md);
+  --os-container-radius: var(--os-radius-md);
+  --os-overlay-radius: var(--os-radius-md);
+}

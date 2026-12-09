@@ -1,0 +1,81 @@
+@mixin variables {
+  --os-section-padding: var(--os-spacing-4);
+
+  --os-section-header-padding:
+    var(--os-section-padding);
+
+  --os-section-content-padding:
+    var(--os-section-padding);
+
+  --os-section-footer-padding:
+    var(--os-section-padding);
+
+  --os-section-header-background: transparent;
+  --os-section-content-background: transparent;
+  --os-section-footer-background: transparent;
+
+  --os-section-divider-color: var(--os-border);
+}
+
+@mixin header {
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+  min-width: 0;
+
+  padding: var(--os-section-header-padding);
+
+  background: var(--os-section-header-background);
+}
+
+@mixin content {
+  box-sizing: border-box;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--os-section-content-padding);
+
+  background: var(--os-section-content-background);
+}
+
+@mixin footer {
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+  min-width: 0;
+
+  padding: var(--os-section-footer-padding);
+
+  background: var(--os-section-footer-background);
+}
+
+@mixin header-divider {
+  border-bottom:
+    1px solid var(--os-section-divider-color);
+}
+
+@mixin footer-divider {
+  border-top:
+    1px solid var(--os-section-divider-color);
+}
+
+@mixin padding-variants($property) {
+  &--padding-none {
+    #{$property}: 0px;
+  }
+
+  &--padding-sm {
+    #{$property}: var(--os-spacing-2);
+  }
+
+  &--padding-md {
+    #{$property}: var(--os-spacing-4);
+  }
+
+  &--padding-lg {
+    #{$property}: var(--os-spacing-6);
+  }
+}

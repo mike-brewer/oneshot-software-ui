@@ -1,0 +1,324 @@
+@use '../../styles/mixins/sections';
+
+.os-panel {
+  @include sections.variables;
+
+  --os-panel-padding: var(--os-spacing-4);
+  --os-panel-radius: var(--os-radius-md);
+  --os-panel-background: var(--os-surface);
+  --os-panel-border-color: var(--os-border);
+
+  --os-panel-header-background: transparent;
+  --os-panel-content-background: transparent;
+  --os-panel-footer-background: transparent;
+
+  --os-panel-header-padding: var(--os-panel-padding);
+  --os-panel-content-padding: var(--os-panel-padding);
+  --os-panel-footer-padding: var(--os-panel-padding);
+
+  --os-panel-divider-color: var(--os-border);
+
+  // Bridge existing Panel variables to shared sections.
+
+  --os-section-padding: var(--os-panel-padding);
+
+  --os-section-divider-color:
+    var(--os-panel-divider-color);
+
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 0;
+
+  border: 1px solid var(--os-panel-border-color);
+  border-radius: var(--os-panel-radius);
+
+  background: var(--os-panel-background);
+
+  color: var(--os-text);
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+  line-height: var(--os-line-height-normal);
+
+  // Variants
+
+  &--default {
+    --os-panel-background: var(--os-surface);
+    --os-panel-border-color: var(--os-border);
+  }
+
+  &--filled {
+    --os-panel-background: var(--os-surface);
+    --os-panel-border-color: transparent;
+  }
+
+  &--outline {
+    --os-panel-background: transparent;
+    --os-panel-border-color: var(--os-border);
+  }
+
+  &--ghost {
+    --os-panel-background: transparent;
+    --os-panel-border-color: transparent;
+  }
+
+  // Padding
+
+  @include sections.padding-variants(--os-panel-padding);
+
+  // Radius
+
+  &--radius-none {
+    --os-panel-radius: 0px;
+  }
+
+  &--radius-sm {
+    --os-panel-radius: var(--os-radius-sm);
+  }
+
+  &--radius-md {
+    --os-panel-radius: var(--os-radius-md);
+  }
+
+  &--radius-lg {
+    --os-panel-radius: var(--os-radius-lg);
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  // Header
+
+  &__header {
+    --os-section-header-padding:
+      var(--os-panel-header-padding);
+
+    --os-section-header-background:
+      var(--os-panel-header-background);
+
+    @include sections.header;
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--os-spacing-2);
+
+    border-top-left-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+
+    border-top-right-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+
+    &--divider {
+      @include sections.header-divider;
+    }
+
+    @include sections.padding-variants(
+      --os-section-header-padding
+    );
+  }
+
+  &__header-label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: var(--os-spacing-2);
+  }
+
+  // Collapse toggle
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    padding: 0;
+
+    gap: var(--os-spacing-2);
+
+    border: none;
+    border-radius: var(--os-radius-sm);
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+    text-align: start;
+
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--os-primary);
+      outline-offset: 4px;
+    }
+
+    &--icon-start {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__collapse-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--os-icon-size-md);
+    height: var(--os-icon-size-md);
+
+    color: var(--os-text-secondary);
+
+    transform: rotate(180deg);
+
+    transition:
+      transform var(--os-transition-normal);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &--collapsed > &__header > &__toggle > &__collapse-icon {
+    transform: rotate(0deg);
+  }
+
+  // Body and collapse animation
+
+  &__body {
+    display: grid;
+
+    grid-template-rows: 1fr;
+
+    min-width: 0;
+    min-height: 0;
+
+    border-radius: inherit;
+  }
+
+  &__body-inner {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    min-width: 0;
+
+    border-radius: inherit;
+  }
+
+  &--collapsed > &__body {
+    grid-template-rows: 0fr;
+
+    visibility: hidden;
+  }
+
+  &--collapsible > &__body > &__body-inner {
+    overflow: hidden;
+  }
+
+  &--animated > &__body {
+    transition:
+      grid-template-rows
+        var(--os-animation-expand, 200ms)
+        ease,
+
+      visibility
+        var(--os-animation-expand, 200ms)
+        ease;
+  }
+
+  // Content
+
+  &__content {
+    --os-section-content-padding:
+      var(--os-panel-content-padding);
+
+    --os-section-content-background:
+      var(--os-panel-content-background);
+
+    @include sections.content;
+
+    @include sections.padding-variants(
+      --os-section-content-padding
+    );
+  }
+
+  // Footer
+
+  &__footer {
+    --os-section-footer-padding:
+      var(--os-panel-footer-padding);
+
+    --os-section-footer-background:
+      var(--os-panel-footer-background);
+
+    @include sections.footer;
+
+    &--divider {
+      @include sections.footer-divider;
+    }
+
+    @include sections.padding-variants(
+      --os-section-footer-padding
+    );
+  }
+
+  // Section corners
+
+  &__body-inner > :first-child {
+    border-top-left-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+
+    border-top-right-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+  }
+
+  &__body-inner > :last-child {
+    border-bottom-left-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+
+    border-bottom-right-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+  }
+
+  &__header + &__body > &__body-inner > :first-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  // Collapsed header
+
+  &--collapsed > &__header {
+    border-bottom-color: transparent;
+
+    border-bottom-left-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+
+    border-bottom-right-radius:
+      max(0px, calc(var(--os-panel-radius) - 1px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-panel {
+    &__body,
+    &__collapse-icon {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,178 @@
+.os-switch {
+  --os-switch-width: 36px;
+  --os-switch-height: 20px;
+  --os-switch-thumb-size: 14px;
+  --os-switch-padding: 3px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--os-spacing-2);
+
+  width: fit-content;
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+  font-weight: var(--os-font-weight-normal);
+
+  color: var(--os-text);
+
+  cursor: pointer;
+  user-select: none;
+
+  // Sizes
+
+  &--sm {
+    --os-switch-width: 28px;
+    --os-switch-height: 16px;
+    --os-switch-thumb-size: 10px;
+
+    font-size: var(--os-font-size-sm);
+  }
+
+  &--md {
+    --os-switch-width: 36px;
+    --os-switch-height: 20px;
+    --os-switch-thumb-size: 14px;
+
+    font-size: var(--os-font-size-md);
+  }
+
+  &--lg {
+    --os-switch-width: 44px;
+    --os-switch-height: 24px;
+    --os-switch-thumb-size: 18px;
+
+    font-size: var(--os-font-size-lg);
+  }
+
+  // Control wrapper
+
+  &__control {
+    position: relative;
+
+    display: inline-flex;
+    flex-shrink: 0;
+
+    width: var(--os-switch-width);
+    height: var(--os-switch-height);
+  }
+
+  // Native checkbox
+
+  &__input {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    opacity: 0;
+
+    cursor: inherit;
+
+    z-index: 1;
+  }
+
+  // Track
+
+  &__track {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: var(--os-border);
+    border-radius: var(--os-radius-full);
+
+    pointer-events: none;
+
+    transition:
+      background-color var(--os-transition-normal),
+      box-shadow var(--os-transition-normal);
+  }
+
+  // Thumb
+
+  &__thumb {
+    position: absolute;
+
+    top: var(--os-switch-padding);
+    left: var(--os-switch-padding);
+
+    width: var(--os-switch-thumb-size);
+    height: var(--os-switch-thumb-size);
+
+    background: var(--os-text-secondary);
+    border-radius: var(--os-radius-full);
+
+    transition:
+      transform var(--os-transition-normal),
+      background-color var(--os-transition-normal);
+  }
+
+  // Hover
+
+  &:hover:not(&--disabled) {
+    .os-switch__input:not(:checked) + .os-switch__track {
+      background: var(--os-border-hover);
+    }
+
+    .os-switch__input:checked + .os-switch__track {
+      background: var(--os-primary-hover);
+    }
+  }
+
+  // Checked
+
+  &__input:checked + &__track {
+    background: var(--os-primary);
+
+    .os-switch__thumb {
+      background: var(--os-primary-text);
+
+      transform: translateX(
+        calc(
+          var(--os-switch-width) -
+          var(--os-switch-thumb-size) -
+          var(--os-switch-padding) * 2
+        )
+      );
+    }
+  }
+
+  // Keyboard focus
+
+  &__input:focus-visible + &__track {
+    outline: 2px solid var(--os-primary);
+    outline-offset: 3px;
+  }
+
+  // Label
+
+  &__label {
+    line-height: 1.4;
+  }
+
+  &--label-left {
+    flex-direction: row-reverse;
+  }
+
+  // Disabled
+
+  &--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  // Reduced motion
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track,
+    &__thumb {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,260 @@
+@use '../../styles/mixins/container';
+@use '../../styles/mixins/sections';
+
+
+// --------------------------------------------------
+// Native dialog surface
+// --------------------------------------------------
+
+.os-dialog {
+  @include container.variables;
+  @include container.surface;
+  @include sections.variables;
+
+  --os-section-padding:
+    var(--os-container-padding);
+
+  --os-section-header-padding:
+    var(--os-container-header-padding);
+
+  --os-section-content-padding:
+    var(--os-container-content-padding);
+
+  --os-section-footer-padding:
+    var(--os-container-footer-padding);
+
+  --os-section-divider-color:
+    var(--os-container-divider-color, var(--os-border));
+
+  --os-section-header-background:
+    var(--os-container-header-background, transparent);
+
+  --os-section-content-background:
+    var(--os-container-content-background, transparent);
+
+  --os-section-footer-background:
+    var(--os-container-footer-background, transparent);
+
+  --os-container-padding:
+    var(--os-padding-lg);
+
+  --os-container-corner-radius:
+    var(--os-radius-lg);
+
+  --os-container-background:
+    var(--os-surface);
+
+  --os-container-border-color:
+    var(--os-overlay-border);
+
+  --os-container-header-padding:
+    var(--os-container-padding);
+
+  --os-container-content-padding:
+    var(--os-container-padding);
+
+  --os-container-footer-padding:
+    var(--os-container-padding);
+
+  position: fixed;
+
+  inset: 0;
+
+  margin: auto;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  max-width: calc(100vw - 32px);
+
+  max-height: calc(100vh - 32px);
+
+  max-height: calc(100dvh - 32px);
+
+  min-width: 0;
+  min-height: 0;
+
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+
+  font-size: var(--os-font-size-md);
+
+  line-height: var(--os-line-height-normal);
+
+  box-shadow: var(--os-shadow-dialog);
+
+  // Portaled floating overlays must
+  // not be clipped by the Dialog.
+
+  overflow: visible;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // ----------------------------------------------
+  // Native backdrop
+  // ----------------------------------------------
+
+  &::backdrop {
+    background:
+      var(--os-overlay-backdrop);
+  }
+
+  // ----------------------------------------------
+  // Size presets
+  // ----------------------------------------------
+
+  &--sm {
+    width: 320px;
+  }
+
+  &--md {
+    width: 480px;
+  }
+
+  &--lg {
+    width: 640px;
+  }
+
+  &--xl {
+    width: 900px;
+  }
+
+  &--full {
+    width: calc(100vw - 32px);
+
+    height: calc(100vh - 32px);
+
+    height: calc(100dvh - 32px);
+  }
+
+  // ----------------------------------------------
+  // Internal layout
+  // ----------------------------------------------
+
+  &__container {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-height: inherit;
+
+    box-sizing: border-box;
+
+    border-radius: inherit;
+  }
+
+  // ----------------------------------------------
+  // Header
+  // ----------------------------------------------
+
+  &__header {
+    @include sections.header;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: var(--os-spacing-3);
+
+    &--divider {
+      @include sections.header-divider;
+    }
+  }
+
+  &__heading {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: var(--os-spacing-1);
+  }
+
+  &__title {
+    margin: 0;
+
+    color: var(--os-text);
+
+    font-size: var(--os-font-size-xl);
+
+    font-weight:
+      var(--os-font-weight-semibold);
+
+    line-height:
+      var(--os-line-height-heading);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    color: var(--os-text-secondary);
+
+    font-size: var(--os-font-size-sm);
+
+    line-height:
+      var(--os-line-height-description);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__close {
+    flex-shrink: 0;
+  }
+
+  // ----------------------------------------------
+  // Scrollable content
+  // ----------------------------------------------
+
+  &__content {
+    @include sections.content;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+  }
+
+  // ----------------------------------------------
+  // Footer
+  // ----------------------------------------------
+
+  &__footer {
+    @include sections.footer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: var(--os-spacing-2);
+
+    &--divider {
+      @include sections.footer-divider;
+    }
+  }
+}

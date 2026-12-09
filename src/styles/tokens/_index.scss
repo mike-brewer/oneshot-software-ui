@@ -1,0 +1,19 @@
+@use './colors';
+@use './typography';
+@use './spacing';
+@use './dimensions';
+@use './radius';
+@use './shadows';
+@use './motion';
+@use './layers';
+
+@mixin all {
+  @include colors.tokens;
+  @include typography.tokens;
+  @include spacing.tokens;
+  @include dimensions.tokens;
+  @include radius.tokens;
+  @include shadows.tokens;
+  @include motion.tokens;
+  @include layers.tokens;
+}

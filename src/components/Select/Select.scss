@@ -1,0 +1,170 @@
+@use '../../styles/mixins/input';
+@use '../../styles/mixins/icon';
+@use '../../styles/mixins/motion';
+
+.os-select {
+  @include input.input-base;
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  width: 200px;
+  max-width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  --os-select-height: var(--os-control-height-md);
+  --os-select-padding: var(--os-control-padding-md);
+  --os-select-font-size: var(--os-font-size-md);
+  --os-select-icon-size: var(--os-icon-size-md);
+
+  height: var(--os-select-height);
+
+  &--sm {
+    --os-select-height: var(--os-control-height-sm);
+    --os-select-padding: var(--os-control-padding-sm);
+    --os-select-font-size: var(--os-font-size-sm);
+    --os-select-icon-size: var(--os-icon-size-sm);
+  }
+
+  &--lg {
+    --os-select-height: var(--os-control-height-lg);
+    --os-select-padding: var(--os-control-padding-lg);
+    --os-select-font-size: var(--os-font-size-lg);
+    --os-select-icon-size: var(--os-icon-size-lg);
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--open {
+    border-color: var(--os-primary);
+  }
+
+  &--invalid {
+    border-color: var(--os-danger);
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--os-danger);
+    }
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  // Native form integration
+
+  &__native {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    pointer-events: none;
+  }
+
+  // Visible trigger
+
+  &__trigger {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--os-spacing-2);
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    padding-inline: var(--os-select-padding);
+
+    border: none;
+    border-radius: inherit;
+    outline: none;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-family: var(--os-font-family);
+    font-size: var(--os-select-font-size);
+    font-weight: var(--os-font-weight-normal);
+
+    line-height: var(--os-line-height-control);
+    text-align: start;
+
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &__value {
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    &--placeholder {
+      color: var(--os-text-secondary);
+    }
+  }
+
+  &__icon {
+    @include icon.base(
+      $size: var(--os-select-icon-size),
+      $color: var(--os-text-secondary)
+    );
+  }
+
+  &__chevron {
+    @include icon.base(
+      $size: var(--os-select-icon-size),
+      $color: var(--os-text-secondary)
+    );
+
+    @include motion.transform;
+    @include motion.reduce-transitions;
+  }
+
+  &--open &__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.os-select-overlay {
+  user-select: none;
+
+  [role='group'] {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--os-spacing-0-5);
+  }
+
+  &__empty {
+    padding: var(--os-spacing-3);
+
+    color: var(--os-text-secondary);
+
+    font-size: var(--os-font-size-sm);
+
+    text-align: center;
+  }
+}

@@ -1,0 +1,72 @@
+@use '../../styles/mixins/icon';
+@use '../../styles/mixins/focus';
+@use '../../styles/mixins/motion';
+
+// --------------------------------------------------
+// Trigger
+// --------------------------------------------------
+
+.os-menu-trigger {
+  display: inline-flex;
+
+  align-items: center;
+
+  min-width: 0;
+  max-width: 100%;
+
+  vertical-align: middle;
+
+  // ------------------------------------------------
+  // Context-menu trigger
+  // ------------------------------------------------
+
+  &--context {
+    display: inline-block;
+
+    @include focus.visible;
+  }
+
+  &--context#{&}--disabled {
+    cursor: not-allowed;
+  }
+
+  // ------------------------------------------------
+  // Chevron
+  // ------------------------------------------------
+
+  &__chevron {
+    @include icon.base;
+
+    @include motion.transform;
+
+    @include motion.reduce-transitions;
+  }
+
+  &--open &__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+// --------------------------------------------------
+// Menu overlay
+// --------------------------------------------------
+
+.os-menu {
+  min-width: 0;
+
+  outline: none;
+
+  // The overlay itself receives focus only
+  // when there are no enabled menu items.
+
+  &:focus-visible {
+    @include focus.ring(
+      $offset: -2px
+    );
+  }
+
+  // Preserve single-line labels and
+  // prevent accidental text selection.
+
+  user-select: none;
+}

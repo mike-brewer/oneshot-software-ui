@@ -1,0 +1,5 @@
+@use './tokens/index' as design-tokens;
+
+:root {
+  @include design-tokens.all;
+}

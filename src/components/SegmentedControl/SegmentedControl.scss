@@ -1,0 +1,233 @@
+.os-segmented-control {
+  --os-segment-height: 28px;
+  --os-segment-padding: var(--os-spacing-3);
+
+  --os-segment-selected-bg: var(--os-surface-active);
+  --os-segment-selected-color: var(--os-text);
+
+  display: inline-flex;
+  align-items: stretch;
+
+  box-sizing: border-box;
+
+  gap: 2px;
+
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+
+  padding: 3px;
+
+  background: var(--os-surface);
+
+  border: 1px solid var(--os-border);
+  border-radius: var(--os-radius-md);
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+
+  user-select: none;
+
+  // Sizes
+
+  &--sm {
+    --os-segment-height: 20px;
+    --os-segment-padding: var(--os-spacing-2);
+
+    font-size: var(--os-font-size-sm);
+  }
+
+  &--md {
+    --os-segment-height: 28px;
+    --os-segment-padding: var(--os-spacing-3);
+
+    font-size: var(--os-font-size-md);
+  }
+
+  &--lg {
+    --os-segment-height: 36px;
+    --os-segment-padding: var(--os-spacing-4);
+
+    font-size: var(--os-font-size-lg);
+  }
+
+  // Variants
+
+  &--primary {
+    --os-segment-selected-bg: var(--os-primary);
+    --os-segment-selected-color: var(--os-primary-text);
+  }
+
+  // Individual item
+
+  &__item {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    cursor: pointer;
+
+    &--disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  // Native radio
+
+  &__input {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    opacity: 0;
+
+    cursor: inherit;
+
+    z-index: 1;
+  }
+
+  // Visual segment
+
+  &__segment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    gap: var(--os-spacing-2);
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--os-segment-height);
+
+    padding: 0 var(--os-segment-padding);
+
+    background: transparent;
+
+    border-radius: var(--os-radius-sm);
+
+    color: var(--os-text-secondary);
+
+    font-weight: var(--os-font-weight-medium);
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    transition:
+      background-color var(--os-transition-normal),
+      color var(--os-transition-normal);
+  }
+
+  // Hover
+
+  &__item:hover:not(&__item--disabled) {
+    .os-segmented-control__input:not(:checked)
+      + .os-segmented-control__segment {
+      background: var(--os-surface-hover);
+      color: var(--os-text);
+    }
+  }
+
+  // Selected segment
+
+  &__input:checked + &__segment {
+    background: var(--os-segment-selected-bg);
+    color: var(--os-segment-selected-color);
+  }
+
+  // Keyboard focus
+
+  &__input:focus-visible + &__segment {
+    outline: 2px solid var(--os-primary);
+    outline-offset: -2px;
+  }
+
+  &--primary {
+    .os-segmented-control__input:checked:focus-visible
+      + .os-segmented-control__segment {
+      outline-color: var(--os-primary-text);
+    }
+  }
+
+  // Icon
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 1em;
+    height: 1em;
+
+    flex-shrink: 0;
+
+    svg {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__item--icon-only {
+    .os-segmented-control__segment {
+      min-width: var(--os-segment-height);
+
+      padding: 0 var(--os-spacing-2);
+    }
+  }
+
+  // Label
+
+  &__label {
+    min-width: 0;
+
+    line-height: inherit;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Full width
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+
+    .os-segmented-control__item {
+      flex: 1 1 0;
+    }
+  }
+
+  // Disabled
+
+  &--disabled {
+    opacity: 0.4;
+
+    .os-segmented-control__item {
+      opacity: 1;
+      cursor: not-allowed;
+    }
+  }
+
+  // Reduced motion
+
+  @media (prefers-reduced-motion: reduce) {
+    &__segment {
+      transition: none;
+    }
+  }
+}

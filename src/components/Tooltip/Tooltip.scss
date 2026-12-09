@@ -1,0 +1,44 @@
+// --------------------------------------------------
+// Tooltip trigger
+// --------------------------------------------------
+
+.os-tooltip-trigger {
+  display: inline-flex;
+
+  align-items: center;
+
+  min-width: 0;
+  max-width: 100%;
+
+  vertical-align: middle;
+}
+
+// --------------------------------------------------
+// Tooltip content
+// --------------------------------------------------
+
+.os-tooltip {
+  font-family: var(--os-font-family);
+
+  font-size: var(--os-font-size-sm);
+
+  font-weight: var(--os-font-weight-normal);
+
+  line-height: var(--os-line-height-normal);
+
+  text-align: start;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+
+  // Allow the pointer to move into the tooltip
+  // without immediately dismissing it.
+
+  pointer-events: auto;
+
+  // Tooltips should contain descriptive content,
+  // not interactive controls.
+
+  cursor: default;
+}

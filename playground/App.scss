@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  background: var(--os-background);
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+}
+
+.playground {
+  max-width: 1000px;
+
+  margin: 0 auto;
+  padding: 48px 32px;
+
+  // Page header
+
+  &__header {
+    margin-bottom: 40px;
+
+    h1 {
+      margin: 0 0 8px;
+
+      font-size: 32px;
+      font-weight: var(--os-font-weight-semibold);
+    }
+
+    p {
+      margin: 0;
+
+      color: var(--os-text-secondary);
+    }
+  }
+
+  // Demo list
+
+  &__demos {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--os-spacing-4);
+  }
+
+  // Demo subsections
+
+  section {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--os-spacing-4);
+
+    &:not(:last-child) {
+      padding-bottom: var(--os-spacing-6);
+      border-bottom: 1px solid var(--os-border);
+    }
+
+    h3 {
+      margin: 0;
+
+      color: var(--os-text-secondary);
+
+      font-size: var(--os-font-size-md);
+      font-weight: var(--os-font-weight-medium);
+    }
+  }
+
+  // Layout helpers
+
+  &__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--os-spacing-3);
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--os-spacing-3);
+  }
+
+  // Text helpers
+
+  &__muted {
+    color: var(--os-text-secondary);
+    font-size: var(--os-font-size-sm);
+  }
+}

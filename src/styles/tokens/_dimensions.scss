@@ -1,0 +1,67 @@
+@mixin tokens {
+  // Standard control heights
+
+  --os-control-height-sm: 28px;
+  --os-control-height-md: 36px;
+  --os-control-height-lg: 44px;
+
+  // Horizontal control padding
+
+  --os-control-padding-sm: 8px;
+  --os-control-padding-md: 12px;
+  --os-control-padding-lg: 16px;
+
+  // Standard control gaps
+
+  --os-control-gap-sm: 4px;
+  --os-control-gap-md: 8px;
+  --os-control-gap-lg: 8px;
+
+  // Icon dimensions
+
+  --os-icon-size-xs: 12px;
+  --os-icon-size-sm: 14px;
+  --os-icon-size-md: 16px;
+  --os-icon-size-lg: 20px;
+  --os-icon-size-xl: 24px;
+
+  // Checkbox-like controls
+
+  --os-check-size-sm: 14px;
+  --os-check-size-md: 18px;
+  --os-check-size-lg: 22px;
+
+  // Common input widths
+
+  --os-input-width-sm: 120px;
+  --os-input-width-md: 180px;
+  --os-input-width-lg: 240px;
+
+  // Interactive overlay items
+
+  --os-list-item-height-sm: 26px;
+  --os-list-item-height-md: 30px;
+  --os-list-item-height-lg: 38px;
+
+  // Progress indicators
+
+  --os-progress-height-sm: 4px;
+  --os-progress-height-md: 8px;
+  --os-progress-height-lg: 12px;
+
+  // Borders and focus rings
+
+  --os-border-width: 1px;
+
+  --os-focus-width: 2px;
+  --os-focus-offset: 2px;
+
+  // Overlay dimensions
+
+  --os-overlay-offset: 8px;
+  --os-overlay-viewport-padding: 8px;
+
+  --os-overlay-min-width: 180px;
+  --os-overlay-max-width: 320px;
+  --os-overlay-max-height: 320px;
+}

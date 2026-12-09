@@ -1,0 +1,72 @@
+// Applies a focus ring unconditionally.
+//
+// Use this when a component needs to manage
+// its own focus selector.
+
+@mixin ring(
+  $color: var(--os-focus-color),
+  $width: var(--os-focus-width),
+  $offset: var(--os-focus-offset)
+) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+// Standard keyboard-visible focus ring.
+
+@mixin visible(
+  $color: var(--os-focus-color),
+  $offset: var(--os-focus-offset)
+) {
+  &:focus-visible {
+    @include ring(
+      $color: $color,
+      $offset: $offset
+    );
+  }
+}
+
+// Focus styling for a wrapper containing
+// one or more focusable elements.
+
+@mixin within(
+  $color: var(--os-focus-color)
+) {
+  &:focus-within {
+    border-color: $color;
+  }
+}
+
+// Inset focus ring.
+//
+// Useful for menu items, segmented controls,
+// and other elements inside clipped containers.
+
+@mixin inset(
+  $color: var(--os-focus-color)
+) {
+  &:focus-visible {
+    @include ring(
+      $color: $color,
+      $offset: -2px
+    );
+  }
+}
+
+// Invalid keyboard focus ring.
+
+@mixin invalid-visible {
+  &:focus-visible {
+    @include ring(
+      $color: var(--os-focus-invalid-color)
+    );
+  }
+}
+
+// Invalid focus styling for input wrappers.
+
+@mixin invalid-within {
+  @include within(
+    var(--os-focus-invalid-color)
+  );
+}

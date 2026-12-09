@@ -1,0 +1,233 @@
+@use '../../styles/mixins/list';
+@use '../../styles/mixins/icon';
+@use '../../styles/mixins/focus';
+
+// --------------------------------------------------
+// Overlay list
+// --------------------------------------------------
+
+.os-overlay-list {
+  @include list.variables;
+  @include list.base;
+
+  --os-list-item-icon-size:
+    var(--os-icon-size-md);
+
+  --os-list-item-check-size:
+    var(--os-icon-size-md);
+
+  @include list.sizes;
+
+  &--sm {
+    --os-list-item-icon-size:
+      var(--os-icon-size-sm);
+
+    --os-list-item-check-size:
+      var(--os-icon-size-sm);
+  }
+
+  &--md {
+    --os-list-item-icon-size:
+      var(--os-icon-size-md);
+
+    --os-list-item-check-size:
+      var(--os-icon-size-md);
+  }
+
+  &--lg {
+    --os-list-item-icon-size:
+      var(--os-icon-size-lg);
+
+    --os-list-item-check-size:
+      var(--os-icon-size-lg);
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  // ------------------------------------------------
+  // List item
+  // ------------------------------------------------
+
+  &__item {
+    @include list.item;
+
+    @include list.item-hover;
+
+    // The item body contains the primary
+    // label and optional description.
+
+    &-body {
+      display: flex;
+      flex-direction: column;
+
+      flex: 1 1 auto;
+
+      min-width: 0;
+
+      gap: var(--os-spacing-0-5);
+    }
+
+    &-label {
+      @include list.item-label;
+    }
+
+    &-description {
+      @include list.item-description;
+    }
+
+    &-shortcut {
+      @include list.item-shortcut;
+    }
+
+    &-icon {
+      @include icon.base(
+        $size:
+          var(--os-list-item-icon-size),
+
+        $color:
+          var(--os-text-secondary)
+      );
+    }
+
+    &-trailing {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+
+      color:
+        var(--os-text-secondary);
+    }
+
+    &-check {
+      @include icon.base(
+        $size:
+          var(--os-list-item-check-size),
+
+        $color:
+          var(--os-primary)
+      );
+    }
+
+    // ----------------------------------------------
+    // Description layout
+    // ----------------------------------------------
+
+    &--has-description {
+      padding-block:
+        var(--os-spacing-2);
+    }
+
+    // ----------------------------------------------
+    // Selected state
+    // ----------------------------------------------
+
+    &--selected {
+      @include list.item-selected;
+
+      &:hover:not(:disabled):not(
+        [aria-disabled='true']
+      ) {
+        background:
+          var(--os-list-item-active-background);
+      }
+
+      .os-overlay-list__item-icon {
+        color: var(--os-primary);
+      }
+    }
+
+    // ----------------------------------------------
+    // Active navigation state
+    // ----------------------------------------------
+
+    &--active {
+      @include list.item-active;
+
+      // Keep the active background even
+      // when the pointer is over this item.
+
+      &:hover:not(:disabled):not(
+        [aria-disabled='true']
+      ) {
+        background:
+          var(--os-list-item-active-background);
+      }
+
+      // Distinguish the active item from
+      // a selected-but-inactive item.
+
+      box-shadow:
+        inset 0 0 0 1px
+        var(--os-border-hover);
+    }
+
+    // ----------------------------------------------
+    // Destructive action state
+    // ----------------------------------------------
+
+    &--danger {
+      @include list.item-danger;
+
+      .os-overlay-list__item-icon {
+        color: currentColor;
+      }
+    }
+
+    // ----------------------------------------------
+    // Disabled state
+    //
+    // Applied after the other states so that
+    // disabled appearance takes precedence.
+    // ----------------------------------------------
+
+    &:disabled,
+    &[aria-disabled='true'],
+    &--disabled {
+      @include list.item-disabled;
+
+      background: transparent;
+
+      box-shadow: none;
+
+      color: var(--os-text);
+
+      .os-overlay-list__item-icon,
+      .os-overlay-list__item-check {
+        color:
+          var(--os-text-secondary);
+      }
+
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    // Reinforce keyboard focus even when
+    // the item also has another state.
+
+    @include focus.inset;
+  }
+
+  // ------------------------------------------------
+  // Group label
+  // --------------------------------------------------
+
+  &__label {
+    @include list.label;
+
+    user-select: none;
+  }
+
+  // ------------------------------------------------
+  // Separator
+  // --------------------------------------------------
+
+  &__separator {
+    @include list.separator;
+  }
+}

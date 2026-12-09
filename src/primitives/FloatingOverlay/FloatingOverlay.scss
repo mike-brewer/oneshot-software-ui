@@ -1,0 +1,252 @@
+@use '../../styles/mixins/overlay';
+
+// --------------------------------------------------
+// Floating overlay
+// --------------------------------------------------
+
+.os-floating-overlay {
+  @include overlay.variables;
+  @include overlay.surface;
+  @include overlay.fixed-position;
+
+  --os-floating-padding: 0px;
+
+  display: flex;
+  flex-direction: column;
+
+  width: max-content;
+
+  max-width: calc(
+    100vw -
+    var(--os-overlay-viewport-padding) * 2
+  );
+
+  min-width: 0;
+  min-height: 0;
+
+  // Keep the arrow and overlay shadow
+  // outside the content clipping region.
+
+  overflow: visible;
+
+  // Initial state before positioning.
+
+  visibility: hidden;
+
+  &--ready {
+    visibility: visible;
+  }
+
+  // ------------------------------------------------
+  // Variants
+  // ------------------------------------------------
+
+  &--default {
+    --os-floating-shadow:
+      var(--os-shadow-md);
+
+    --os-floating-z-index:
+      var(--os-z-overlay);
+  }
+
+  &--menu {
+    --os-floating-shadow:
+      var(--os-shadow-menu);
+
+    --os-floating-z-index:
+      var(--os-z-menu);
+  }
+
+  &--select {
+    --os-floating-shadow:
+      var(--os-shadow-select);
+
+    --os-floating-z-index:
+      var(--os-z-select);
+  }
+
+  &--tooltip {
+    --os-floating-shadow:
+      var(--os-shadow-tooltip);
+
+    --os-floating-z-index:
+      var(--os-z-tooltip);
+
+    --os-floating-padding:
+      var(--os-spacing-2)
+      var(--os-spacing-3);
+
+    font-size:
+      var(--os-font-size-sm);
+  }
+
+  &--popover {
+    --os-floating-shadow:
+      var(--os-shadow-md);
+
+    --os-floating-z-index:
+      var(--os-z-popover);
+
+    --os-floating-padding:
+      var(--os-padding-md);
+  }
+
+  // ------------------------------------------------
+  // Content viewport
+  // ------------------------------------------------
+
+  &__viewport {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+    min-height: 0;
+
+    border-radius: inherit;
+  }
+
+  // Only scroll overlays that explicitly
+  // request scrolling.
+
+  &--scrollable > &__viewport {
+    @include overlay.scrollable;
+  }
+
+  // ------------------------------------------------
+  // Content
+  // ------------------------------------------------
+
+  &__content {
+    box-sizing: border-box;
+
+    flex: 0 0 auto;
+
+    min-width: 0;
+
+    padding:
+      var(--os-floating-padding);
+  }
+
+  // ------------------------------------------------
+  // Arrow
+  // ------------------------------------------------
+
+  &__arrow {
+    --os-floating-arrow-size: 8px;
+
+    position: absolute;
+
+    display: block;
+
+    width:
+      var(--os-floating-arrow-size);
+
+    height:
+      var(--os-floating-arrow-size);
+
+    pointer-events: none;
+
+    &::before {
+      content: '';
+
+      position: absolute;
+
+      top: 50%;
+      left: 50%;
+
+      box-sizing: border-box;
+
+      // A rotated square has a diagonal
+      // approximately sqrt(2) times its
+      // original width.
+
+      width: calc(
+        var(--os-floating-arrow-size) *
+        0.70710678
+      );
+
+      height: calc(
+        var(--os-floating-arrow-size) *
+        0.70710678
+      );
+
+      background:
+        var(--os-floating-background);
+
+      border:
+        var(--os-border-width)
+        solid
+        var(--os-floating-border-color);
+
+      transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+    }
+
+    // Overlay above the anchor:
+    // arrow points down.
+
+    &--top {
+      bottom: calc(
+        var(--os-floating-arrow-size) /
+        -2
+      );
+
+      &::before {
+        border-top: 0;
+        border-left: 0;
+      }
+    }
+
+    // Overlay below the anchor:
+    // arrow points up.
+
+    &--bottom {
+      top: calc(
+        var(--os-floating-arrow-size) /
+        -2
+      );
+
+      &::before {
+        border-right: 0;
+        border-bottom: 0;
+      }
+    }
+
+    // Overlay left of the anchor:
+    // arrow points right.
+
+    &--left {
+      right: calc(
+        var(--os-floating-arrow-size) /
+        -2
+      );
+
+      &::before {
+        border-bottom: 0;
+        border-left: 0;
+      }
+    }
+
+    // Overlay right of the anchor:
+    // arrow points left.
+
+    &--right {
+      left: calc(
+        var(--os-floating-arrow-size) /
+        -2
+      );
+
+      &::before {
+        border-top: 0;
+        border-right: 0;
+      }
+    }
+  }
+}

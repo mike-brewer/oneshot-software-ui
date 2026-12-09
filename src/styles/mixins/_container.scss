@@ -1,0 +1,319 @@
+// Shared container variables.
+//
+// These are internal defaults. Public components
+// can map their own existing CSS variables to
+// these values during migration.
+
+@mixin variables {
+  --os-container-padding:
+    var(--os-padding-md);
+
+  --os-container-background:
+    var(--os-surface);
+
+  --os-container-border-color:
+    var(--os-border);
+
+  --os-container-corner-radius:
+    var(--os-container-radius);
+
+  --os-container-divider-color:
+    var(--os-border);
+
+  --os-container-header-background:
+    transparent;
+
+  --os-container-content-background:
+    transparent;
+
+  --os-container-footer-background:
+    transparent;
+
+  --os-container-header-padding:
+    var(--os-container-padding);
+
+  --os-container-content-padding:
+    var(--os-container-padding);
+
+  --os-container-footer-padding:
+    var(--os-container-padding);
+}
+
+// Common flexible container layout.
+
+@mixin layout {
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 0;
+
+  max-width: 100%;
+
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+
+  line-height: var(--os-line-height-normal);
+}
+
+// Common container surface.
+
+@mixin surface {
+  background:
+    var(--os-container-background);
+
+  border:
+    var(--os-border-width)
+    solid
+    var(--os-container-border-color);
+
+  border-radius:
+    var(--os-container-corner-radius);
+}
+
+// Standard container foundation.
+
+@mixin base {
+  @include layout;
+  @include surface;
+}
+
+// Shared header styling.
+
+@mixin header {
+  flex-shrink: 0;
+
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  padding:
+    var(--os-container-header-padding);
+
+  background:
+    var(--os-container-header-background);
+
+  font-weight:
+    var(--os-font-weight-semibold);
+
+  line-height:
+    var(--os-label-line-height);
+
+  border-top-left-radius:
+    max(
+      0px,
+      calc(
+        var(--os-container-corner-radius) -
+        var(--os-border-width)
+      )
+    );
+
+  border-top-right-radius:
+    max(
+      0px,
+      calc(
+        var(--os-container-corner-radius) -
+        var(--os-border-width)
+      )
+    );
+}
+
+// Shared content styling.
+
+@mixin content($scrollable: false) {
+  flex: 1 1 auto;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding:
+    var(--os-container-content-padding);
+
+  background:
+    var(--os-container-content-background);
+
+  @if $scrollable {
+    overflow-y: auto;
+  }
+
+  &:first-child {
+    border-top-left-radius:
+      max(
+        0px,
+        calc(
+          var(--os-container-corner-radius) -
+          var(--os-border-width)
+        )
+      );
+
+    border-top-right-radius:
+      max(
+        0px,
+        calc(
+          var(--os-container-corner-radius) -
+          var(--os-border-width)
+        )
+      );
+  }
+
+  &:last-child {
+    border-bottom-left-radius:
+      max(
+        0px,
+        calc(
+          var(--os-container-corner-radius) -
+          var(--os-border-width)
+        )
+      );
+
+    border-bottom-right-radius:
+      max(
+        0px,
+        calc(
+          var(--os-container-corner-radius) -
+          var(--os-border-width)
+        )
+      );
+  }
+}
+
+// Shared footer styling.
+
+@mixin footer {
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  padding:
+    var(--os-container-footer-padding);
+
+  background:
+    var(--os-container-footer-background);
+
+  border-bottom-left-radius:
+    max(
+      0px,
+      calc(
+        var(--os-container-corner-radius) -
+        var(--os-border-width)
+      )
+    );
+
+  border-bottom-right-radius:
+    max(
+      0px,
+      calc(
+        var(--os-container-corner-radius) -
+        var(--os-border-width)
+      )
+    );
+}
+
+// Divider between the header and body.
+
+@mixin header-divider {
+  border-bottom:
+    var(--os-border-width)
+    solid
+    var(--os-container-divider-color);
+}
+
+// Divider between the body and footer.
+
+@mixin footer-divider {
+  border-top:
+    var(--os-border-width)
+    solid
+    var(--os-container-divider-color);
+}
+
+// Shared container appearance variants.
+
+@mixin variants {
+  &--default {
+    --os-container-background:
+      var(--os-surface);
+
+    --os-container-border-color:
+      var(--os-border);
+  }
+
+  &--filled {
+    --os-container-background:
+      var(--os-surface);
+
+    --os-container-border-color:
+      transparent;
+  }
+
+  &--outline {
+    --os-container-background:
+      transparent;
+
+    --os-container-border-color:
+      var(--os-border);
+  }
+
+  &--ghost {
+    --os-container-background:
+      transparent;
+
+    --os-container-border-color:
+      transparent;
+  }
+}
+
+// Standard padding modifiers.
+
+@mixin padding-variants {
+  &--padding-none {
+    --os-container-padding: 0px;
+  }
+
+  &--padding-sm {
+    --os-container-padding:
+      var(--os-padding-sm);
+  }
+
+  &--padding-md {
+    --os-container-padding:
+      var(--os-padding-md);
+  }
+
+  &--padding-lg {
+    --os-container-padding:
+      var(--os-padding-lg);
+  }
+}
+
+// Standard border radius modifiers.
+
+@mixin radius-variants {
+  &--radius-none {
+    --os-container-corner-radius:
+      var(--os-radius-none);
+  }
+
+  &--radius-sm {
+    --os-container-corner-radius:
+      var(--os-radius-sm);
+  }
+
+  &--radius-md {
+    --os-container-corner-radius:
+      var(--os-radius-md);
+  }
+
+  &--radius-lg {
+    --os-container-corner-radius:
+      var(--os-radius-lg);
+  }
+}

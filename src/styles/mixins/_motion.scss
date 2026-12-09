@@ -1,0 +1,83 @@
+@use 'sass:list';
+
+// Creates transitions for an arbitrary
+// list of CSS properties.
+
+@mixin transition(
+  $properties,
+  $duration: var(--os-transition-normal),
+  $easing: var(--os-easing-standard)
+) {
+  $transitions: ();
+
+  @each $property in $properties {
+    $transitions: list.append(
+      $transitions,
+      $property $duration $easing,
+      comma
+    );
+  }
+
+  transition: $transitions;
+}
+
+// Standard interactive color transition.
+
+@mixin interactive {
+  @include transition(
+    (
+      background-color,
+      border-color,
+      color,
+      box-shadow
+    ),
+    var(--os-transition-fast)
+  );
+}
+
+// Transform transition for moving controls,
+// such as Switch thumbs and indicators.
+
+@mixin transform(
+  $duration: var(--os-transition-normal)
+) {
+  @include transition(
+    transform,
+    $duration
+  );
+}
+
+// Reusable reduced-motion media query.
+
+@mixin reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Disable transitions for users who
+// prefer reduced motion.
+
+@mixin reduce-transitions {
+  @include reduced {
+    transition: none;
+  }
+}
+
+// Disable animations for users who
+// prefer reduced motion.
+
+@mixin reduce-animations {
+  @include reduced {
+    animation: none;
+  }
+}
+
+// Disable both.
+
+@mixin reduce-all {
+  @include reduced {
+    transition: none;
+    animation: none;
+  }
+}

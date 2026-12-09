@@ -1,0 +1,64 @@
+// Maps a standard icon size preset
+// to the corresponding design token.
+
+@mixin size($size: md) {
+  @if $size == xs {
+    width: var(--os-icon-size-xs);
+    height: var(--os-icon-size-xs);
+  } @else if $size == sm {
+    width: var(--os-icon-size-sm);
+    height: var(--os-icon-size-sm);
+  } @else if $size == md {
+    width: var(--os-icon-size-md);
+    height: var(--os-icon-size-md);
+  } @else if $size == lg {
+    width: var(--os-icon-size-lg);
+    height: var(--os-icon-size-lg);
+  } @else if $size == xl {
+    width: var(--os-icon-size-xl);
+    height: var(--os-icon-size-xl);
+  } @else {
+    @error 'Unsupported OneShot icon size: #{$size}';
+  }
+}
+
+// Shared icon alignment and sizing.
+
+@mixin base(
+  $size: 1em,
+  $color: currentColor
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: $size;
+  height: $size;
+
+  color: $color;
+
+  line-height: 1;
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Icon with a standard size preset.
+
+@mixin standard(
+  $size: md,
+  $color: currentColor
+) {
+  @include base(
+    $size: 1em,
+    $color: $color
+  );
+
+  @include size($size);
+}

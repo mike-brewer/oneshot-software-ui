@@ -1,0 +1,217 @@
+@use '../../styles/mixins/input';
+
+.os-number-input {
+  @include input.input-base;
+
+  --os-number-input-height: var(--os-control-height-md);
+  --os-number-input-padding: var(--os-control-padding-md);
+  --os-number-input-font-size: var(--os-font-size-md);
+  --os-number-input-icon-size: var(--os-icon-size-md);
+  --os-number-input-control-width: 24px;
+
+  display: inline-flex;
+  align-items: stretch;
+
+  box-sizing: border-box;
+
+  width: 160px;
+  height: var(--os-number-input-height);
+
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 0;
+
+  // Sizes
+
+  &--sm {
+    --os-number-input-height: var(--os-control-height-sm);
+    --os-number-input-padding: var(--os-control-padding-sm);
+    --os-number-input-font-size: var(--os-font-size-sm);
+    --os-number-input-icon-size: var(--os-icon-size-sm);
+    --os-number-input-control-width: 20px;
+  }
+
+  &--lg {
+    --os-number-input-height: var(--os-control-height-lg);
+    --os-number-input-padding: var(--os-control-padding-lg);
+    --os-number-input-font-size: var(--os-font-size-lg);
+    --os-number-input-icon-size: var(--os-icon-size-lg);
+    --os-number-input-control-width: 28px;
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--readonly {
+    background: var(--os-surface);
+  }
+
+  // Input field
+
+  &__field {
+    display: flex;
+    align-items: center;
+
+    flex: 1 1 auto;
+    min-width: 0;
+
+    gap: var(--os-spacing-1);
+    padding-inline: var(--os-number-input-padding);
+  }
+
+  &__input {
+    flex: 1 1 auto;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: inherit;
+
+    font-family: var(--os-font-family);
+    font-size: var(--os-number-input-font-size);
+    font-weight: var(--os-font-weight-normal);
+
+    font-variant-numeric: tabular-nums;
+    line-height: var(--os-line-height-normal);
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &::placeholder {
+      color: var(--os-text-secondary);
+    }
+  }
+
+  &__prefix,
+  &__suffix {
+    flex-shrink: 0;
+
+    color: var(--os-text-secondary);
+
+    font-size: var(--os-number-input-font-size);
+    line-height: var(--os-line-height-normal);
+
+    user-select: none;
+  }
+
+  // Stacked controls
+
+  &__controls {
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    width: var(--os-number-input-control-width);
+
+    border-inline-start: 1px solid var(--os-border);
+
+    border-top-right-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--os-text-secondary);
+
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+
+    transition:
+      background var(--os-transition-fast),
+      color var(--os-transition-fast);
+
+    svg {
+      display: block;
+
+      width: var(--os-number-input-icon-size);
+      height: var(--os-number-input-icon-size);
+
+      pointer-events: none;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--os-surface-hover);
+      color: var(--os-text);
+    }
+
+    &:active:not(:disabled),
+    &--pressed:not(:disabled) {
+      background: var(--os-surface-active);
+      color: var(--os-text);
+    }
+
+    &:disabled {
+      opacity: var(--os-disabled-opacity, 0.4);
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--os-primary);
+    }
+  }
+
+  &--controls-stacked &__control--up {
+    border-top-right-radius: inherit;
+    border-bottom: 1px solid var(--os-border);
+  }
+
+  &--controls-stacked &__control--down {
+    border-bottom-right-radius: inherit;
+  }
+
+  // Split controls
+
+  &--controls-split > &__control {
+    flex: 0 0 var(--os-number-input-control-width);
+  }
+
+  &--controls-split > &__control--down {
+    border-inline-end: 1px solid var(--os-border);
+
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+  }
+
+  &--controls-split > &__control--up {
+    border-inline-start: 1px solid var(--os-border);
+
+    border-top-right-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+
+  &--controls-split &__input {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-number-input__control {
+    transition: none;
+  }
+}

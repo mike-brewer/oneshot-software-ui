@@ -1,0 +1,275 @@
+// Notification viewport
+
+.os-toast-viewport {
+  --os-toast-viewport-gap: var(--os-spacing-2);
+  --os-toast-viewport-offset: var(--os-spacing-4);
+
+  position: fixed;
+
+  --os-toast-z-index:
+    var(--os-z-toast);
+
+  z-index:
+    var(--os-toast-z-index);
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  gap: var(--os-toast-viewport-gap);
+
+  max-width: calc(
+    100vw - var(--os-toast-viewport-offset) * 2
+  );
+
+  max-height: calc(
+    100vh - var(--os-toast-viewport-offset) * 2
+  );
+
+  overflow-y: visible;
+
+  pointer-events: none;
+
+  // Positions
+
+  &--top-left {
+    top: var(--os-toast-viewport-offset);
+    left: var(--os-toast-viewport-offset);
+  }
+
+  &--top-center {
+    top: var(--os-toast-viewport-offset);
+    left: 50%;
+
+    transform: translateX(-50%);
+  }
+
+  &--top-right {
+    top: var(--os-toast-viewport-offset);
+    right: var(--os-toast-viewport-offset);
+  }
+
+  &--bottom-left {
+    bottom: var(--os-toast-viewport-offset);
+    left: var(--os-toast-viewport-offset);
+  }
+
+  &--bottom-center {
+    bottom: var(--os-toast-viewport-offset);
+    left: 50%;
+
+    transform: translateX(-50%);
+  }
+
+  &--bottom-right {
+    bottom: var(--os-toast-viewport-offset);
+    right: var(--os-toast-viewport-offset);
+  }
+}
+
+// Individual notification
+
+.os-toast {
+  --os-toast-background:
+    var(--os-overlay-background);
+
+  --os-toast-border-color:
+    var(--os-overlay-border);
+
+  --os-toast-radius: var(--os-radius-lg);
+
+  --os-toast-accent: var(--os-text-secondary);
+
+  --os-toast-padding: var(--os-spacing-3);
+
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  gap: var(--os-spacing-3);
+
+  width: 100%;
+  min-width: 0;
+
+  padding: var(--os-toast-padding);
+
+  padding-left: calc(
+    var(--os-toast-padding) + 3px
+  );
+
+  background: var(--os-toast-background);
+
+  border: 1px solid var(--os-toast-border-color);
+  border-radius: var(--os-toast-radius);
+
+  box-shadow: var(--os-shadow-md);
+
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+
+  line-height: 1.4;
+
+  pointer-events: auto;
+
+  animation: os-toast-enter 180ms ease-out;
+
+  // Variants
+
+  &--success {
+    --os-toast-accent: var(--os-success);
+  }
+
+  &--error {
+    --os-toast-accent: var(--os-danger-hover);
+  }
+
+  &--warning {
+    --os-toast-accent: var(--os-warning);
+  }
+
+  &--info {
+    --os-toast-accent: var(--os-info);
+  }
+
+  // Accent indicator
+
+  &__indicator {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 3px;
+
+    background: var(--os-toast-accent);
+
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+
+    pointer-events: none;
+  }
+
+  // Icon
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--os-toast-accent);
+
+    svg {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // Body
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    gap: var(--os-spacing-2);
+
+    min-width: 0;
+  }
+
+  &__message {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--os-spacing-1);
+
+    min-width: 0;
+  }
+
+  &__title {
+    color: var(--os-text);
+
+    font-size: var(--os-font-size-md);
+    font-weight: var(--os-font-weight-semibold);
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    color: var(--os-text-secondary);
+
+    font-size: var(--os-font-size-sm);
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+  }
+
+  // Optional actions
+
+  &__actions {
+    display: flex;
+    align-items: center;
+
+    gap: var(--os-spacing-2);
+
+    margin-top: var(--os-spacing-1);
+  }
+
+  // Close button
+
+  &__close {
+    flex-shrink: 0;
+
+    margin-top: -4px;
+    margin-right: -4px;
+
+    color: var(--os-text-secondary);
+  }
+
+  // Reduced motion
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// Entrance animation
+
+@keyframes os-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.os-toast[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,54 @@
+@use '../../styles/mixins/icon';
+
+.os-icon {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 200;
+  font-style: normal;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+
+  // Variable font styles
+  font-variation-settings:
+    'FILL' var(--os-icon-fill, 0),
+    'wght' var(--os-icon-weight, 200),
+    'GRAD' var(--os-icon-grade, 0);
+
+  &--xs {
+    @include icon.size(xs);
+    font-size: var(--os-icon-size-xs);
+  }
+
+  &--sm {
+    @include icon.size(sm);
+    font-size: var(--os-icon-size-sm);
+  }
+
+  &--md {
+    @include icon.size(md);
+    font-size: var(--os-icon-size-md);
+  }
+
+  &--lg {
+    @include icon.size(lg);
+    font-size: var(--os-icon-size-lg);
+  }
+
+  &--xl {
+    @include icon.size(xl);
+    font-size: var(--os-icon-size-xl);
+  }
+
+  &--custom {
+    width: var(--os-icon-custom-size);
+    height: var(--os-icon-custom-size);
+    font-size: var(--os-icon-custom-size);
+  }
+}

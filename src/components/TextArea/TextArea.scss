@@ -1,0 +1,54 @@
+@use '../../styles/mixins/input' as mixins;
+
+.os-text-area {
+  @include mixins.input-base;
+
+  display: inline-block;
+
+  min-width: 0;
+  max-width: 100%;
+
+  line-height: 1.5;
+
+  // Sizes
+
+  &--sm {
+    padding: var(--os-spacing-2);
+    font-size: var(--os-font-size-sm);
+  }
+
+  &--md {
+    padding: var(--os-spacing-3);
+    font-size: var(--os-font-size-md);
+  }
+
+  &--lg {
+    padding: var(--os-spacing-4);
+    font-size: var(--os-font-size-lg);
+  }
+
+  // Modifiers
+
+  &--full-width {
+    display: block;
+    width: 100%;
+  }
+
+  // Resize options
+
+  &--resize-none {
+    resize: none;
+  }
+
+  &--resize-vertical {
+    resize: vertical;
+  }
+
+  &--resize-horizontal {
+    resize: horizontal;
+  }
+
+  &--resize-both {
+    resize: both;
+  }
+}

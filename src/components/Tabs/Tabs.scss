@@ -1,0 +1,375 @@
+.os-tabs {
+  --os-tabs-height: 36px;
+  --os-tabs-tab-padding: var(--os-spacing-3);
+
+  --os-tabs-content-padding: var(--os-spacing-4);
+  --os-tabs-list-padding: 0px;
+  --os-tabs-gap: var(--os-spacing-1);
+
+  --os-tabs-background: transparent;
+  --os-tabs-list-background: transparent;
+
+  --os-tabs-border-color: var(--os-border);
+
+  --os-tabs-active-background:
+    var(--os-surface-active);
+
+  --os-tabs-active-color: var(--os-text);
+  --os-tabs-indicator-color: var(--os-primary);
+
+  --os-tabs-vertical-width: 160px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+
+  background: var(--os-tabs-background);
+
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size-md);
+  line-height: 1.4;
+
+  // Sizes
+
+  &--sm {
+    --os-tabs-height: 28px;
+    --os-tabs-tab-padding: var(--os-spacing-2);
+    --os-tabs-content-padding: var(--os-spacing-3);
+
+    font-size: var(--os-font-size-sm);
+  }
+
+  &--md {
+    --os-tabs-height: 36px;
+    --os-tabs-tab-padding: var(--os-spacing-3);
+    --os-tabs-content-padding: var(--os-spacing-4);
+
+    font-size: var(--os-font-size-md);
+  }
+
+  &--lg {
+    --os-tabs-height: 44px;
+    --os-tabs-tab-padding: var(--os-spacing-4);
+    --os-tabs-content-padding: var(--os-spacing-6);
+
+    font-size: var(--os-font-size-lg);
+  }
+
+  // Tab list
+
+  &__list {
+    display: flex;
+    align-items: stretch;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+
+    gap: var(--os-tabs-gap);
+    padding: var(--os-tabs-list-padding);
+
+    min-width: 0;
+    min-height: 0;
+
+    background: var(--os-tabs-list-background);
+  }
+
+  // Tab button
+
+  &__tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    flex: 0 0 auto;
+
+    gap: var(--os-spacing-2);
+
+    min-width: 0;
+    min-height: var(--os-tabs-height);
+
+    padding: 0 var(--os-tabs-tab-padding);
+
+    background: transparent;
+
+    border: none;
+    border-radius: var(--os-radius-sm);
+
+    color: var(--os-text-secondary);
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--os-font-weight-medium);
+
+    line-height: 1.4;
+
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+
+    transition:
+      background-color var(--os-transition-normal),
+      color var(--os-transition-normal);
+
+    &:hover:not(:disabled) {
+      background: var(--os-surface-hover);
+
+      color: var(--os-text);
+    }
+
+    &[aria-selected='true'] {
+      color: var(--os-tabs-active-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--os-primary);
+      outline-offset: -2px;
+
+      z-index: 1;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+
+      cursor: not-allowed;
+    }
+  }
+
+  // Icons
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 1em;
+    height: 1em;
+
+    svg {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Label
+
+  &__label {
+    min-width: 0;
+
+    line-height: 1.4;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Content wrapper
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 0;
+  }
+
+  // Content panel
+
+  &__panel {
+    box-sizing: border-box;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: var(--os-tabs-content-padding);
+
+    &:focus-visible {
+      outline: 2px solid var(--os-primary);
+      outline-offset: -2px;
+    }
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  // Horizontal orientation
+
+  &--horizontal {
+    flex-direction: column;
+
+    .os-tabs__list {
+      flex-direction: row;
+
+      overflow-x: auto;
+    }
+  }
+
+  // Vertical orientation
+
+  &--vertical {
+    flex-direction: row;
+    align-items: stretch;
+
+    .os-tabs__list {
+      flex-direction: column;
+
+      width: var(--os-tabs-vertical-width);
+      max-width: 45%;
+
+      overflow-y: auto;
+    }
+
+    .os-tabs__tab {
+      justify-content: flex-start;
+
+      width: 100%;
+    }
+  }
+
+  // Underline variant
+
+  &--underline {
+    .os-tabs__tab {
+      border-radius: 0;
+
+      &::after {
+        position: absolute;
+
+        content: '';
+
+        background:
+          var(--os-tabs-indicator-color);
+
+        opacity: 0;
+
+        transition:
+          opacity var(--os-transition-normal);
+      }
+
+      &[aria-selected='true']::after {
+        opacity: 1;
+      }
+    }
+
+    &.os-tabs--horizontal {
+      .os-tabs__list {
+        border-bottom:
+          1px solid var(--os-tabs-border-color);
+      }
+
+      .os-tabs__tab::after {
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        height: 2px;
+      }
+    }
+
+    &.os-tabs--vertical {
+      .os-tabs__list {
+        border-right:
+          1px solid var(--os-tabs-border-color);
+      }
+
+      .os-tabs__tab::after {
+        top: 0;
+        right: 0;
+        bottom: 0;
+
+        width: 2px;
+      }
+    }
+  }
+
+  // Filled variant
+
+  &--filled {
+    --os-tabs-list-background:
+      var(--os-surface);
+
+    --os-tabs-list-padding:
+      var(--os-spacing-1);
+
+    .os-tabs__list {
+      border-radius: var(--os-radius-md);
+    }
+
+    .os-tabs__tab[aria-selected='true'] {
+      background:
+        var(--os-tabs-active-background);
+
+      color: var(--os-tabs-active-color);
+    }
+  }
+
+  // Pill variant
+
+  &--pill {
+    --os-tabs-active-background:
+      var(--os-primary);
+
+    --os-tabs-active-color:
+      var(--os-primary-text);
+
+    .os-tabs__tab {
+      border-radius: var(--os-radius-full);
+
+      &[aria-selected='true'] {
+        background:
+          var(--os-tabs-active-background);
+
+        color: var(--os-tabs-active-color);
+
+        &:focus-visible {
+          outline-color:
+            var(--os-tabs-active-color);
+        }
+      }
+    }
+  }
+
+  // Full width
+
+  &--full-width {
+    width: 100%;
+  }
+
+  // Equal width
+
+  &--equal-width.os-tabs--horizontal {
+    .os-tabs__tab {
+      flex: 1 1 0;
+
+      min-width: max-content;
+    }
+  }
+
+  // Reduced motion
+
+  @media (prefers-reduced-motion: reduce) {
+    &__tab,
+    &__tab::after {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,282 @@
+.os-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  gap: var(--os-spacing-2);
+
+  border: 1px solid transparent;
+  border-radius: var(--os-radius-md);
+
+  font-family: var(--os-font-family);
+  font-weight: var(--os-font-weight-medium);
+  line-height: var(--os-line-height-normal);
+
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    background var(--os-transition-fast),
+    border-color var(--os-transition-fast),
+    color var(--os-transition-fast),
+    opacity var(--os-transition-fast);
+
+  &:focus-visible {
+    outline: 2px solid var(--os-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: var(--os-disabled-opacity, 0.4);
+    cursor: not-allowed;
+  }
+
+  // Sizes
+
+  &--sm {
+    height: var(--os-control-height-sm);
+    padding: 0 var(--os-control-padding-sm);
+    font-size: var(--os-font-size-sm);
+
+    --os-button-icon-size: var(--os-icon-size-sm);
+  }
+
+  &--md {
+    height: var(--os-control-height-md);
+    padding: 0 var(--os-control-padding-md);
+    font-size: var(--os-font-size-md);
+
+    --os-button-icon-size: var(--os-icon-size-md);
+  }
+
+  &--lg {
+    height: var(--os-control-height-lg);
+    padding: 0 var(--os-control-padding-lg);
+    font-size: var(--os-font-size-lg);
+
+    --os-button-icon-size: var(--os-icon-size-lg);
+  }
+
+  // Primary
+
+  &--primary {
+    background: var(--os-primary);
+    color: var(--os-primary-text);
+
+    &:hover:not(:disabled) {
+      background: var(--os-primary-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--os-primary-active);
+    }
+  }
+
+  // Secondary
+
+  &--secondary {
+    background: var(--os-surface);
+    border-color: var(--os-border);
+    color: var(--os-text);
+
+    &:hover:not(:disabled) {
+      background: var(--os-surface-hover);
+      border-color: var(--os-border-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--os-surface-active);
+    }
+  }
+
+  // Outline
+
+  &--outline {
+    background: transparent;
+    border-color: var(--os-border);
+    color: var(--os-text);
+
+    &:hover:not(:disabled) {
+      background: var(--os-surface-hover);
+      border-color: var(--os-border-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--os-surface-active);
+    }
+  }
+
+  // Ghost
+
+  &--ghost {
+    background: transparent;
+    color: var(--os-text);
+
+    &:hover:not(:disabled) {
+      background: var(--os-surface-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--os-surface-active);
+    }
+  }
+
+  // Danger
+
+  &--danger {
+    background: var(--os-danger);
+    color: var(--os-danger-text);
+
+    &:hover:not(:disabled) {
+      background: var(--os-danger-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--os-danger-active);
+    }
+  }
+
+  // Modifiers
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--loading {
+    cursor: wait;
+
+    &:disabled {
+      cursor: wait;
+    }
+  }
+
+  // Label
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    line-height: inherit;
+  }
+
+  // Icons
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--os-button-icon-size);
+    height: var(--os-button-icon-size);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Loading spinner
+
+  &__spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    width: var(--os-button-icon-size);
+    height: var(--os-button-icon-size);
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+
+    animation: os-button-spin 700ms linear infinite;
+  }
+}
+
+@keyframes os-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Integrated tooltip trigger
+
+.os-button-tooltip-trigger {
+  display: inline-flex;
+
+  min-width: 0;
+  max-width: 100%;
+
+  vertical-align: middle;
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    > .os-button:disabled {
+      pointer-events: none;
+    }
+  }
+}
+
+// Integrated tooltip content
+
+.os-button-tooltip {
+  display: flex;
+  align-items: center;
+
+  gap: var(--os-spacing-3);
+
+  &__label {
+    min-width: 0;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  &__shortcut {
+    flex-shrink: 0;
+
+    padding: 2px 5px;
+
+    border: 1px solid var(--os-border);
+    border-radius: var(--os-radius-sm);
+
+    background: var(--os-surface-active);
+    color: var(--os-text-secondary);
+
+    font-family: var(--os-font-family-mono);
+    font-size: var(--os-font-size-xs);
+    font-weight: var(--os-font-weight-normal);
+    line-height: var(--os-line-height-normal);
+
+    white-space: nowrap;
+  }
+}
+
+// Reduced motion
+
+@media (prefers-reduced-motion: reduce) {
+  .os-button {
+    transition: none;
+
+    &__spinner {
+      animation: none;
+    }
+  }
+}

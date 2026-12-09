@@ -1,0 +1,135 @@
+@use '../../styles/mixins/input' as mixins;
+
+.os-text-input {
+  @include mixins.input-base;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--os-spacing-2);
+
+  min-width: 0;
+  max-width: 100%;
+
+  // Sizes
+
+  &--sm {
+    height: 28px;
+    padding: 0 var(--os-spacing-2);
+    font-size: var(--os-font-size-sm);
+  }
+
+  &--md {
+    height: 36px;
+    padding: 0 var(--os-spacing-3);
+    font-size: var(--os-font-size-md);
+  }
+
+  &--lg {
+    height: 44px;
+    padding: 0 var(--os-spacing-4);
+    font-size: var(--os-font-size-lg);
+  }
+
+  // Border Width
+
+  &--border-width-none {
+    border-width: 0;
+  }
+
+  &--border-width-thin {
+    border-width: 1px;
+  }
+
+  &--border-width-medium {
+    border-width: 2px;
+  }
+
+  &--border-width-thick {
+    border-width: 3px;
+  }
+
+  // Border Radius
+
+  &--border-radius-none {
+    border-radius: 0;
+  }
+
+  &--border-radius-sm {
+    border-radius: var(--os-radius-sm);
+  }
+
+  &--border-radius-md {
+    border-radius: var(--os-radius-md);
+  }
+
+  &--border-radius-lg {
+    border-radius: var(--os-radius-lg);
+  }
+
+  // Modifiers
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+  &--disabled {
+    &:hover {
+      border-color: var(--os-border);
+    }
+  }
+
+  &--invalid {
+    &:hover {
+      border-color: var(--os-danger);
+    }
+  }
+
+  // Native input
+
+  &__control {
+    display: block;
+
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    color: inherit;
+
+    border: none;
+    outline: none;
+
+    font: inherit;
+
+    &::placeholder {
+      color: var(--os-text-secondary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // Icons
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--os-text-secondary);
+
+    svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+}

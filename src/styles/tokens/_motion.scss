@@ -1,0 +1,38 @@
+@mixin tokens {
+  // Transition durations
+
+  --os-transition-instant: 0ms;
+  --os-transition-fast: 100ms;
+  --os-transition-normal: 150ms;
+  --os-transition-slow: 250ms;
+
+  // Animation durations
+
+  --os-animation-enter: 180ms;
+  --os-animation-exit: 120ms;
+  --os-animation-expand: 200ms;
+
+  // Easing functions
+
+  --os-easing-linear: linear;
+  --os-easing-standard: ease;
+  --os-easing-enter: ease-out;
+  --os-easing-exit: ease-in;
+
+  --os-easing-emphasized:
+    cubic-bezier(0.2, 0, 0, 1);
+
+  // Semantic transition durations
+
+  --os-transition-color:
+    var(--os-transition-fast);
+
+  --os-transition-border:
+    var(--os-transition-fast);
+
+  --os-transition-opacity:
+    var(--os-transition-normal);
+
+  --os-transition-transform:
+    var(--os-transition-normal);
+}

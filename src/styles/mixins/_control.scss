@@ -1,0 +1,204 @@
+@use './motion';
+@use './focus';
+
+// Standard control variables.
+//
+// Each component can override these
+// individually when necessary.
+
+@mixin variables {
+  --os-control-height:
+    var(--os-control-height-md);
+
+  --os-control-padding:
+    var(--os-control-padding-md);
+
+  --os-control-gap:
+    var(--os-control-gap-md);
+
+  --os-control-font-size:
+    var(--os-font-size-md);
+
+  --os-control-icon-size:
+    var(--os-icon-size-md);
+}
+
+// Common control foundations.
+//
+// Does not impose a particular background,
+// border, cursor, or display mode.
+
+@mixin base {
+  box-sizing: border-box;
+
+  min-width: 0;
+  max-width: 100%;
+
+  color: var(--os-text);
+
+  font-family: var(--os-font-family);
+
+  font-size: var(--os-control-font-size);
+
+  font-weight: var(--os-font-weight-normal);
+
+  line-height: var(--os-control-line-height);
+
+  border-radius: var(--os-control-radius);
+}
+
+// Standard horizontal control layout.
+
+@mixin layout {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--os-control-gap);
+
+  min-height: var(--os-control-height);
+
+  padding-inline: var(--os-control-padding);
+}
+
+// Set local variables for one size preset.
+
+@mixin size($size: md) {
+  @if $size == sm {
+    --os-control-height:
+      var(--os-control-height-sm);
+
+    --os-control-padding:
+      var(--os-control-padding-sm);
+
+    --os-control-gap:
+      var(--os-control-gap-sm);
+
+    --os-control-font-size:
+      var(--os-font-size-sm);
+
+    --os-control-icon-size:
+      var(--os-icon-size-sm);
+  } @else if $size == md {
+    --os-control-height:
+      var(--os-control-height-md);
+
+    --os-control-padding:
+      var(--os-control-padding-md);
+
+    --os-control-gap:
+      var(--os-control-gap-md);
+
+    --os-control-font-size:
+      var(--os-font-size-md);
+
+    --os-control-icon-size:
+      var(--os-icon-size-md);
+  } @else if $size == lg {
+    --os-control-height:
+      var(--os-control-height-lg);
+
+    --os-control-padding:
+      var(--os-control-padding-lg);
+
+    --os-control-gap:
+      var(--os-control-gap-lg);
+
+    --os-control-font-size:
+      var(--os-font-size-lg);
+
+    --os-control-icon-size:
+      var(--os-icon-size-lg);
+  } @else {
+    @error 'Unsupported OneShot control size: #{$size}';
+  }
+}
+
+// Generates standard BEM size modifiers.
+
+@mixin sizes {
+  &--sm {
+    @include size(sm);
+  }
+
+  &--md {
+    @include size(md);
+  }
+
+  &--lg {
+    @include size(lg);
+  }
+}
+
+// Input-like surface appearance.
+//
+// Intended for input wrappers, Select triggers,
+// and other bordered controls.
+
+@mixin surface {
+  background: var(--os-surface);
+
+  border:
+    var(--os-border-width)
+    solid
+    var(--os-border);
+
+  border-radius: var(--os-control-radius);
+
+  @include motion.interactive;
+  @include motion.reduce-transitions;
+
+  &:hover:not(:disabled):not(
+    [aria-disabled='true']
+  ) {
+    border-color: var(--os-border-hover);
+  }
+}
+
+// Standard focusable control behavior.
+
+@mixin focusable {
+  @include focus.visible;
+}
+
+// Full-width modifier.
+
+@mixin full-width {
+  &--full-width {
+    width: 100%;
+  }
+}
+
+// Consistent text truncation.
+
+@mixin truncate {
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+// Shared leading and trailing icon sizing.
+
+@mixin affix {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: var(--os-control-icon-size);
+  height: var(--os-control-icon-size);
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+}

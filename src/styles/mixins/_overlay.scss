@@ -1,0 +1,123 @@
+@use './motion';
+
+// Shared overlay appearance variables.
+
+@mixin variables {
+  --os-floating-background:
+    var(--os-overlay-background);
+
+  --os-floating-border-color:
+    var(--os-overlay-border);
+
+  --os-floating-radius:
+    var(--os-overlay-radius);
+
+  --os-floating-shadow:
+    var(--os-shadow-md);
+
+  --os-floating-padding:
+    var(--os-spacing-1);
+
+  --os-floating-z-index:
+    var(--os-z-overlay);
+}
+
+// Shared overlay surface styling.
+//
+// Does not impose positioning, visibility,
+// scrolling, or pointer interaction behavior.
+
+@mixin surface {
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  color: var(--os-text);
+
+  background:
+    var(--os-floating-background);
+
+  border:
+    var(--os-border-width)
+    solid
+    var(--os-floating-border-color);
+
+  border-radius:
+    var(--os-floating-radius);
+
+  box-shadow:
+    var(--os-floating-shadow);
+
+  font-family:
+    var(--os-font-family);
+
+  font-size:
+    var(--os-font-size-md);
+
+  line-height:
+    var(--os-line-height-normal);
+}
+
+// Shared floating positioning foundation.
+//
+// The consuming component or positioning
+// hook remains responsible for coordinates.
+
+@mixin fixed-position {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  z-index:
+    var(--os-floating-z-index);
+}
+
+// Optional standard padding.
+
+@mixin padding {
+  padding:
+    var(--os-floating-padding);
+}
+
+// Optional viewport size constraints.
+//
+// Inline dimensions calculated by the floating
+// positioning hook may further limit the overlay.
+
+@mixin viewport-constraints {
+  max-width: calc(
+    100vw -
+    var(--os-overlay-viewport-padding) * 2
+  );
+
+  max-height: calc(
+    100vh -
+    var(--os-overlay-viewport-padding) * 2
+  );
+}
+
+// Scrollable overlay contents.
+
+@mixin scrollable {
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+}
+
+// Shared overlay entrance animation.
+//
+// The keyframes are supplied by the
+// consuming stylesheet.
+
+@mixin enter-animation($name) {
+  animation:
+    $name
+    var(--os-animation-enter)
+    var(--os-easing-enter);
+
+  @include motion.reduce-animations;
+}
